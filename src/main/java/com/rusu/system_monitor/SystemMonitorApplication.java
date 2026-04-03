@@ -18,19 +18,5 @@ public class SystemMonitorApplication {
 
         SpringApplication.run(SystemMonitorApplication.class, args);
 	}
-//test
-//    @Bean
-//    public CommandLineRunner test(SystemMonitorRepository repository) {
-//        return args -> {
-//            SystemMonitor m = new SystemMonitor();
-//            m.setName("verificare");
-//            m.setValue(12.5);
-//            m.setUnit("%");
-//            m.setTimestamp(LocalDateTime.now());
-//
-//            repository.save(m);
-//            System.out.println("Date inregistrate in baza de date");
-//        };
-//    }
 
 }

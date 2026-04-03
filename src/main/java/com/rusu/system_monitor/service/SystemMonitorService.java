@@ -1,41 +1,30 @@
 package com.rusu.system_monitor.service;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.scheduling.annotation.EnableScheduling;
-import org.springframework.scheduling.annotation.Scheduled;
+import com.rusu.system_monitor.service.collector.SystemInfoService;
 import org.springframework.stereotype.Service;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.concurrent.TimeUnit;
 
-import oshi.SystemInfo;
-import oshi.hardware.CentralProcessor;
-import oshi.hardware.HardwareAbstractionLayer;
-
+/**
+ * Main service responsible for coordinating system monitoring tasks.
+ * It acts as an intermediary layer between the Scheduler and the Hardware Collector.
+ */
 @Service
 public class SystemMonitorService {
-    private static final Logger log = LoggerFactory.getLogger(SystemMonitorService.class);
 
-    private static final SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
+    private final SystemInfoService infoService;
 
-    @Scheduled(fixedRate = 5000)
-    public void reportCurrentTime() {
-        log.info("The time is now {}", dateFormat.format(new Date()));      // display current time
+    /**
+     * Constructor-based dependency injection for SystemInfoService.
+     * Ensures the service has access to hardware data collection methods.
+     */
+    public SystemMonitorService(SystemInfoService infoService) {
+        this.infoService = infoService;
     }
 
-    @Scheduled(fixedRate = 5000)        // execute every 5000ms and extract CPU Load using OSHI
-    public void extractCpuUsage() {
-        SystemInfo si = new SystemInfo();
-        CentralProcessor processor = si.getHardware().getProcessor();
-
-        long[] prevTicks = processor.getSystemCpuLoadTicks();
-        try {
-            TimeUnit.SECONDS.sleep(1);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        double cpuLoad = processor.getSystemCpuLoadBetweenTicks(prevTicks) * 100;
-        System.out.println("CPU LOAD: " + cpuLoad);
+    /**
+     * Triggers a full synchronization of system metrics collection.
+     * Calls the hardware collector to perform a snapshot of the system state.
+     */
+    public void getMetrics() {
+        infoService.readMetrics();
     }
 }
