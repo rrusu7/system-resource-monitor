@@ -1,5 +1,6 @@
 package com.rusu.system_monitor.service.collector;
 
+import com.rusu.system_monitor.model.SystemMonitor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -9,7 +10,11 @@ import oshi.hardware.GlobalMemory;
 import oshi.hardware.HardwareAbstractionLayer;
 
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+import static oshi.util.FormatUtil.formatBytes;
 
 /**
  * Service responsible for extracting hardware metrics using the OSHI library.
@@ -48,9 +53,13 @@ public class SystemInfoService {
      * Collects and logs a complete set of metrics ("Snapshot").
      * This method is designed to be called periodically by the Scheduler.
      */
-    public void readMetrics() {
+    public List<SystemMonitor> readMetrics() {
+        List<SystemMonitor> collectedMetrics = new ArrayList<>();
+        LocalDateTime now = LocalDateTime.now();
+
+        log.info("\n");
         /* Log current timestamp for visual synchronization */
-        log.info("Metrics Snapshot at: {}", dateFormat.format(new Date()));
+        log.info("Metrics Snapshot at: {}", now);
 
         /* CPU LOGIC: Calculate load since the last 'readMetrics' call */
         double cpuLoad = processor.getSystemCpuLoadBetweenTicks(prevTicks) * 100;
@@ -60,5 +69,32 @@ public class SystemInfoService {
 
         /* Log the formatted CPU usage result */
         log.info(String.format("CPU Usage: %.2f%%", cpuLoad));
+
+
+        double totalRAM = (double) memory.getTotal();
+        double availableRAM = (double) memory.getAvailable();
+        double usedRAM = totalRAM - availableRAM;
+        double percentageUsed = (usedRAM/totalRAM) * 100;
+
+        /* Log the total RAM result */
+        log.info("Total RAM: {}", formatBytes((long)totalRAM));
+        /* Log the available RAM result */
+        log.info("Available RAM: {}", formatBytes((long)availableRAM));
+        /* Log the used RAM result */
+        log.info("Used RAM: {}", formatBytes((long)usedRAM));
+        /* Log the RAM usage result */
+        log.info(String.format("RAM Usage: %.2f%%", percentageUsed));
+
+        //in the database it is better to save the unformatted version for future calculations
+
+        // We pass 'null' for the ID because it's marked as @GeneratedValue.
+            // Hibernate/PostgreSQL will automatically assign the next Primary Key value.
+        collectedMetrics.add(new SystemMonitor(null,"CPU Load",cpuLoad,"%",now));
+        collectedMetrics.add(new SystemMonitor(null,"Total RAM",totalRAM,"B",now));
+        collectedMetrics.add(new SystemMonitor(null,"Available RAM",availableRAM,"B",now));
+        collectedMetrics.add(new SystemMonitor(null,"Used RAM",usedRAM,"B",now));
+        collectedMetrics.add(new SystemMonitor(null,"RAM Usage",percentageUsed,"%",now));
+
+        return collectedMetrics;
     }
 }
