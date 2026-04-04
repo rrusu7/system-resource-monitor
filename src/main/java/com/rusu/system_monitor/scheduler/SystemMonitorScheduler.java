@@ -25,8 +25,8 @@ public class SystemMonitorScheduler {
      * The fixed rate ensures a snapshot is taken every 5000 milliseconds (5 seconds).
      */
     @Scheduled(fixedRate = 5000)
-    public void getMetrics() {
+    public void collectMetrics() {
         // Delegates the task to the service layer to maintain a clean separation of concerns
-        monitorService.getMetrics();
+        monitorService.collectMetrics();
     }
 }
