@@ -1,8 +1,12 @@
 package com.rusu.system_monitor.service;
 
+import com.rusu.system_monitor.dto.SystemMonitorDTO;
+import com.rusu.system_monitor.model.SystemMonitor;
 import com.rusu.system_monitor.repository.SystemMonitorRepository;
 import com.rusu.system_monitor.service.collector.SystemInfoService;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * Main service responsible for coordinating system monitoring tasks.
@@ -29,5 +33,17 @@ public class SystemMonitorService {
      */
     public void collectMetrics() {
         repository.saveAll(infoService.readMetrics());
+    }
+
+    public List<SystemMonitorDTO> getLatestMetrics() {
+        List<SystemMonitor> entries = repository.findTop5ByOrderByTimestampDesc();
+
+        return entries.stream()
+                .map(entry -> new SystemMonitorDTO(
+                        entry.getName(),
+                        entry.getValue(),
+                        entry.getUnit(),
+                        entry.getTimestamp()
+                )).toList();
     }
 }
