@@ -4,27 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>System Resource Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        body {
-            font-family: sans-serif;
-            background: #f4f4f9;
-            padding: 20px;
-         }
-        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        h1 { text-align: center; color: #333; }
-    </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>System Performance Live</h1>
-    <canvas id="metricsChart"></canvas>
+<div class="app-container">
+
+        <aside>
+            <h2>Resource Monitor</h2>
+            <button class="nav-btn" id="overview-btn">
+                <span class="material-symbols-outlined">home</span>
+                Overview
+            </button>
+            <button class="nav-btn" id="metrics-btn">
+                <span class="material-symbols-outlined">monitoring</span>
+                Live Metrics
+            </button>
+            <div class="status-container">
+                <span id="status-dot" class="dot-online"></span>
+                <span id="status-text">System Connected</span>
+            </div>
+        </aside>
+        <main>
+            <section id="home-view">
+                <div class = "card">
+                    <h2>System Overview</h2>
+                    <div class="metric-element">
+                        <p>CPU Load: <strong id="cpu-value">--</strong>%</p>
+                    </div>
+                    <div class="metric-element">
+                        <p>RAM Usage: <strong id="ram-value">--</strong>%</p>
+                    </div>
+                </div>
+            </section>
+            <section id="dashboard-view" class="hidden">
+                <div class = "card">
+                    <h2>LIVE GRAPHICS</h2>
+                </div>
+            </section>
+        </main>
+
 </div>
 
-<script>
-</script>
-
+<script src="index.js" type="text/javascript" defer></script>
 
 </body>
 </html>

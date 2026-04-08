@@ -17,7 +17,7 @@ The project is fully containerized using Docker Compose, with a separate Postgre
        [ External Access ]                   [ SPRING BOOT INTERNAL ENGINE ]
       +------------------+                  +-------------------------------+
       |  User / Browser  |                  |    SystemMonitorScheduler     |
-      |   (Frontend)     |                  |   (Triggers every 5 seconds)  |
+      |   (Frontend)     |                  |   (Triggers every 1 second)   |
       +--------+---------+                  +--------------+----------------+
                |                                           |
                | (HTTP GET)                                | (Calls logic)
@@ -47,7 +47,7 @@ The project is fully containerized using Docker Compose, with a separate Postgre
 
 ## Workflow:
 
-* Scheduler triggers SystemMonitorService every 5 seconds.
+* Scheduler triggers SystemMonitorService every second.
 * SystemInfoService collects metrics using OSHI.
 * SystemMonitorRepository saves metrics to PostgreSQL.
 * SystemMonitorController exposes REST API endpoints for the frontend.

@@ -1,0 +1,71 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.app-container{
+    display: flex;
+    height: 100vh;  /* Full height of the screen */
+}
+
+aside{      /* Sidebar */
+    width: 250px;
+    background-color: #1a1a1a;
+    color: white;
+    padding: 20px;
+}
+
+main{
+    flex-grow: 1; /* Occupies the rest of the space */
+    background-color: #121212;  /* Main background */
+    padding: 40px;
+}
+
+.card{
+    background-color: #1e1e1e;
+    border-radius: 32px;
+    color: white;
+    padding: 20px;
+}
+
+.nav-btn{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    width: 100%;
+    padding: 15px;
+    background: none;
+    color:white;
+    border: none;
+    text-align: left;
+}
+
+.nav-btn:hover{
+    background-color: #333;
+    cursor: pointer;
+}
+
+.hidden{
+    display: none;
+}
+
+.status-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 0.8rem;
+}
+
+#status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+/* The colors for the possible states */
+.dot-online { background-color: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
+.dot-offline { background-color: #e74c3c; box-shadow: 0 0 8px #e74c3c; }
