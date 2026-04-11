@@ -1,6 +1,7 @@
 package com.rusu.system_monitor.service;
 
 import com.rusu.system_monitor.dto.SystemMonitorDTO;
+import com.rusu.system_monitor.dto.SystemStaticInfoDTO;
 import com.rusu.system_monitor.model.SystemMonitor;
 import com.rusu.system_monitor.repository.SystemMonitorRepository;
 import com.rusu.system_monitor.service.collector.SystemInfoService;
@@ -45,5 +46,13 @@ public class SystemMonitorService {
                         entry.getUnit(),
                         entry.getTimestamp()
                 )).toList();
+    }
+
+    /**
+     * Retrieves static system information (OS, CPU model, etc.).
+     * This data is not persisted in the database as it remains constant during runtime.
+     */
+    public SystemStaticInfoDTO getStaticInfo(){
+        return infoService.readStaticInfo();
     }
 }

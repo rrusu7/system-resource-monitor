@@ -1,5 +1,6 @@
 package com.rusu.system_monitor.service.collector;
 
+import com.rusu.system_monitor.dto.SystemStaticInfoDTO;
 import com.rusu.system_monitor.model.SystemMonitor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,6 +33,8 @@ public class SystemInfoService {
     private final CentralProcessor processor;
     private final GlobalMemory memory;
 
+    private final SystemStaticInfoDTO staticData;
+
     // Stores the previous CPU tick counts to calculate the load between two intervals
     private long[] prevTicks;
 
@@ -47,6 +50,21 @@ public class SystemInfoService {
 
         // Initial snapshot to avoid 0% results on the first scheduler run
         this.prevTicks = processor.getSystemCpuLoadTicks();
+
+        /* Capture static information once during singleton initialization */
+        this.staticData = new SystemStaticInfoDTO(
+                systemInfo.getOperatingSystem().getFamily(),
+                systemInfo.getOperatingSystem().getVersionInfo().toString(),
+                systemInfo.getOperatingSystem().getManufacturer(),
+                processor.getProcessorIdentifier().getName(),
+                processor.getProcessorIdentifier().getMicroarchitecture(),
+                processor.getPhysicalProcessorCount(),
+                processor.getLogicalProcessorCount(),
+                memory.getTotal(), // Sent as raw long (bytes) for frontend flexibility
+                System.getProperty("java.version"),
+                java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
+        );
+
     }
 
     /**
@@ -70,7 +88,6 @@ public class SystemInfoService {
         /* Log the formatted CPU usage result */
         log.info(String.format("CPU Usage: %.2f%%", cpuLoad));
 
-
         double totalRAM = (double) memory.getTotal();
         double availableRAM = (double) memory.getAvailable();
         double usedRAM = totalRAM - availableRAM;
@@ -85,16 +102,21 @@ public class SystemInfoService {
         /* Log the RAM usage result */
         log.info(String.format("RAM Usage: %.2f%%", percentageUsed));
 
-        //in the database it is better to save the unformatted version for future calculations
-
+        //In the database it is better to save the unformatted version for future calculations
         // We pass 'null' for the ID because it's marked as @GeneratedValue.
-            // Hibernate/PostgreSQL will automatically assign the next Primary Key value.
+        // Hibernate/PostgreSQL will automatically assign the next Primary Key value.
         collectedMetrics.add(new SystemMonitor(null,"CPU Load",cpuLoad,"%",now));
-        collectedMetrics.add(new SystemMonitor(null,"Total RAM",totalRAM,"B",now));
         collectedMetrics.add(new SystemMonitor(null,"Available RAM",availableRAM,"B",now));
         collectedMetrics.add(new SystemMonitor(null,"Used RAM",usedRAM,"B",now));
         collectedMetrics.add(new SystemMonitor(null,"RAM Usage",percentageUsed,"%",now));
 
         return collectedMetrics;
+    }
+
+    /**
+     * Returns the pre-calculated static system information.
+     */
+    public SystemStaticInfoDTO readStaticInfo(){
+        return this.staticData;
     }
 }

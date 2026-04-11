@@ -11,44 +11,120 @@
 <body>
 
 <div class="app-container">
+    <aside>
+        <h2>Resource Monitor</h2>
+        <button class="nav-btn" id="overview-btn">
+            <span class="material-symbols-outlined">home</span>
+            Overview
+        </button>
+        <button class="nav-btn" id="metrics-btn">
+            <span class="material-symbols-outlined">monitoring</span>
+            Live Metrics
+        </button>
+        <div class="status-container">
+            <span id="status-dot" class="dot-online"></span>
+            <span id="status-text">System Connected</span>
+        </div>
+    </aside>
+    <main>
+        <section id="home-view">
+            <div class = "card">
+                <h2>System Overview</h2>
 
-        <aside>
-            <h2>Resource Monitor</h2>
-            <button class="nav-btn" id="overview-btn">
-                <span class="material-symbols-outlined">home</span>
-                Overview
-            </button>
-            <button class="nav-btn" id="metrics-btn">
-                <span class="material-symbols-outlined">monitoring</span>
-                Live Metrics
-            </button>
-            <div class="status-container">
-                <span id="status-dot" class="dot-online"></span>
-                <span id="status-text">System Connected</span>
-            </div>
-        </aside>
-        <main>
-            <section id="home-view">
-                <div class = "card">
-                    <h2>System Overview</h2>
-                    <div class="metric-element">
-                        <p>CPU Load: <strong id="cpu-value">--</strong>%</p>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="material-symbols-outlined">laptop_windows</span>
+                        <div>
+                            <p class="label">Operating System</p>
+                            <p class="value" id="os-info">Loading...</p>
+                        </div>
                     </div>
-                    <div class="metric-element">
+                    <div class="info-item">
+                        <span class="material-symbols-outlined">settingscpu</span>
+                        <div>
+                            <p class="label">Processor & Arch</p>
+                            <p class="value" id="cpu-info">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="material-symbols-outlined">precision_manufacturing</span>
+                        <div>
+                            <p class="label">Cores / Logical Processors</p>
+                            <p class="value" id="cores-info">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="material-symbols-outlined">memory</span>
+                        <div>
+                            <p class="label">Total System Memory</p>
+                            <p class="value" id="ram-info">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="material-symbols-outlined">coffee</span>
+                        <div>
+                            <p class="label">Java Runtime</p>
+                            <p class="value" id="java-info">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="material-symbols-outlined">schedule</span>
+                        <div>
+                            <p class="label">Server Started At</p>
+                            <p class="value" id="start-time-info">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="dashboard-view" class="hidden">
+            <div class = "card">
+                <h2>System Health Dashboard</h2>
+
+                <div class="gauges-grid">
+
+                    <div class="gauge-container">
+                        <h3>CPU Usage</h3>
+                        <div class="gauge-canvas-wrapper">
+                            <canvas id="cpuGaugeChart"></canvas>
+                            <div class="gauge-text-overlay"><strong id="cpu-gauge-value">--</strong>%</div>
+                        </div>
+                    </div>
+
+                    <div class="gauge-container">
+                        <h3>RAM Usage</h3>
+                        <div class="gauge-canvas-wrapper">
+                            <canvas id="ramGaugeChart"></canvas>
+                            <div class="gauge-text-overlay"><strong id="ram-gauge-value">--</strong>%</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h2>LIVE GRAPHICS</h2>
+
+                <div class="charts-grid">
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="cpuChart"></canvas>
+                    </div>
+                        <div class="chart-container" style="height: 250px;">
+                        <canvas id="ramChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="metrics-display">
+                    <div class="metric-element" style="margin-top: 20px;">
+                        <p>CPU Load: <strong id="cpu-value">--</strong>%</p>
                         <p>RAM Usage: <strong id="ram-value">--</strong>%</p>
                     </div>
                 </div>
-            </section>
-            <section id="dashboard-view" class="hidden">
-                <div class = "card">
-                    <h2>LIVE GRAPHICS</h2>
-                </div>
-            </section>
-        </main>
-
+            </div>
+        </section>
+    </main>
 </div>
 
 <script src="index.js" type="text/javascript" defer></script>
-
 </body>
 </html>
