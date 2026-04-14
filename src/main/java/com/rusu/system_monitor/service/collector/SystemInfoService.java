@@ -61,7 +61,7 @@ public class SystemInfoService {
                 processor.getPhysicalProcessorCount(),
                 processor.getLogicalProcessorCount(),
                 memory.getTotal(), // Sent as raw long (bytes) for frontend flexibility
-                System.getProperty("java.version"),
+                System.getProperty("java.vendor")+ " " + System.getProperty("java.version"),
                 java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
         );
 
@@ -109,6 +109,19 @@ public class SystemInfoService {
         collectedMetrics.add(new SystemMonitor(null,"Available RAM",availableRAM,"B",now));
         collectedMetrics.add(new SystemMonitor(null,"Used RAM",usedRAM,"B",now));
         collectedMetrics.add(new SystemMonitor(null,"RAM Usage",percentageUsed,"%",now));
+
+        /* Process and Thread Count */
+        int processCount = systemInfo.getOperatingSystem().getProcessCount();
+        int threadCount = systemInfo.getOperatingSystem().getThreadCount();
+
+        /* Disk Usage (for the main partition) */
+        long totalDisk = systemInfo.getOperatingSystem().getFileSystem().getFileStores().get(0).getTotalSpace();
+        long freeDisk = systemInfo.getOperatingSystem().getFileSystem().getFileStores().get(0).getFreeSpace();
+        double diskUsage = ((double)(totalDisk - freeDisk) / totalDisk) * 100;
+
+        collectedMetrics.add(new SystemMonitor(null, "Disk Usage", diskUsage, "%", now));
+        collectedMetrics.add(new SystemMonitor(null, "Processes", (double)processCount, "qty", now));
+        collectedMetrics.add(new SystemMonitor(null, "Threads", (double)threadCount, "qty", now));
 
         return collectedMetrics;
     }

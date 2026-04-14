@@ -90,6 +90,7 @@ function initGauge(canvasId, color) {
 
 charts.cpuGauge = initGauge('cpuGaugeChart', '#2ecc71'); // Green
 charts.ramGauge = initGauge('ramGaugeChart', '#3498db'); // Blue
+charts.diskGauge = initGauge('diskGaugeChart', '#f1c40f');
 
 function updateChartData(chart, value) {
     const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -105,14 +106,16 @@ function updateChartData(chart, value) {
 
 // Function responsible for displaying system data
 function updateUi(data){
-    // Finding metric
+    // Extract metrics
     const cpuLoad = data.find(m => m.name === "CPU Load");
     const ramUsage = data.find(m => m.name === "RAM Usage");
+    const diskUsage = data.find(m => m.name === "Disk Usage");
+    const processes = data.find(m => m.name === "Processes");
+    const threads = data.find(m => m.name === "Threads");
 
     // Sending the values to HTML
     if(cpuLoad){
         const val = cpuLoad.value;
-        document.getElementById('cpu-value').innerText = val.toFixed(2);
 
         // Update CPU Gauge
         if(document.getElementById('cpu-gauge-value')) {
@@ -125,9 +128,10 @@ function updateUi(data){
 
         updateChartData(charts.cpu, val);
     }
+
+    // Update RAM
     if(ramUsage){
         const val = ramUsage.value;
-        document.getElementById('ram-value').innerText = val.toFixed(2);
 
         // Update RAM Gauge
         if(document.getElementById('ram-gauge-value')) {
@@ -139,6 +143,29 @@ function updateUi(data){
         }
 
         updateChartData(charts.ram, val);
+    }
+
+    // Update disk
+    if (diskUsage) {
+        const val = diskUsage.value;
+        if (document.getElementById('disk-gauge-value')) {
+            document.getElementById('disk-gauge-value').innerText = val.toFixed(1);
+        }
+        if (charts.diskGauge) {
+            charts.diskGauge.data.datasets[0].data = [val, 100 - val];
+            charts.diskGauge.update('none');
+        }
+    }
+
+    // Update summary cards
+    const procEl = document.getElementById('process-count');
+    const threadEl = document.getElementById('thread-count');
+
+    if (processes && procEl) {
+        procEl.innerText = Math.round(processes.value);
+    }
+    if (threads && threadEl) {
+        threadEl.innerText = Math.round(threads.value);
     }
 }
 
@@ -160,9 +187,7 @@ async function fetchSystemData(){
         dot.className = 'dot-offline';
         statusText.innerText = 'Connection Lost';
 
-        // Show "--" as values
-        document.getElementById('cpu-value').innerText = '--';
-        document.getElementById('ram-value').innerText = '--';
+        console.warn("Could not connect to backend metrics.");
     }
 }
 

@@ -37,7 +37,7 @@ public class SystemMonitorService {
     }
 
     public List<SystemMonitorDTO> getLatestMetrics() {
-        List<SystemMonitor> entries = repository.findTop5ByOrderByTimestampDesc();
+        List<SystemMonitor> entries = repository.findTop7ByOrderByTimestampDesc();
 
         return entries.stream()
                 .map(entry -> new SystemMonitorDTO(

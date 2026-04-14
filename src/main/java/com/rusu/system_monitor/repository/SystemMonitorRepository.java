@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface SystemMonitorRepository extends JpaRepository<SystemMonitor, Long> {
-    List<SystemMonitor> findTop5ByOrderByTimestampDesc();
+    List<SystemMonitor> findTop7ByOrderByTimestampDesc();
 }

@@ -40,7 +40,7 @@
                         </div>
                     </div>
                     <div class="info-item">
-                        <span class="material-symbols-outlined">settingscpu</span>
+                        <span class="material-symbols-outlined">developer_board</span>
                         <div>
                             <p class="label">Processor & Arch</p>
                             <p class="value" id="cpu-info">Loading...</p>
@@ -84,7 +84,6 @@
                 <h2>System Health Dashboard</h2>
 
                 <div class="gauges-grid">
-
                     <div class="gauge-container">
                         <h3>CPU Usage</h3>
                         <div class="gauge-canvas-wrapper">
@@ -101,25 +100,37 @@
                         </div>
                     </div>
 
+                    <div class="gauge-container">
+                        <h3>Disk Usage</h3>
+                        <div class="gauge-canvas-wrapper">
+                            <canvas id="diskGaugeChart"></canvas>
+                            <div class="gauge-text-overlay"><strong id="disk-gauge-value">--</strong>%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-row">
+                    <div class="summary-card">
+                        <p class="label">Running Processes</p>
+                        <p class="value" id="process-count">--</p>
+                    </div>
+                    <div class="summary-card">
+                        <p class="label">Active Threads</p>
+                        <p class="value" id="thread-count">--</p>
+                    </div>
                 </div>
 
                 <h2>LIVE GRAPHICS</h2>
 
                 <div class="charts-grid">
-                    <div class="chart-container" style="height: 250px;">
+                    <div class="chart-container">
                         <canvas id="cpuChart"></canvas>
                     </div>
-                        <div class="chart-container" style="height: 250px;">
+                        <div class="chart-container">
                         <canvas id="ramChart"></canvas>
                     </div>
                 </div>
 
-                <div class="metrics-display">
-                    <div class="metric-element" style="margin-top: 20px;">
-                        <p>CPU Load: <strong id="cpu-value">--</strong>%</p>
-                        <p>RAM Usage: <strong id="ram-value">--</strong>%</p>
-                    </div>
-                </div>
             </div>
         </section>
     </main>
