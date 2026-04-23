@@ -19,7 +19,7 @@ public class SystemMonitorController {
 
     SystemMonitorService monitorService;
 
-    public SystemMonitorController(SystemMonitorRepository repo, SystemMonitorService monitorService) {
+    public SystemMonitorController(SystemMonitorService monitorService) {
         this.monitorService = monitorService;
     }
 
