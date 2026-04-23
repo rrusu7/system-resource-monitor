@@ -167,11 +167,20 @@ main{
     padding: 15px;
     border-radius: 16px;
     border: 1px solid #333;
+    justify-content: center;
 }
 
 .info-item span {
     color: #2ecc71;
-    font-size: 30px;
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+
+.info-item div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
 
 /* Text styling within items */
