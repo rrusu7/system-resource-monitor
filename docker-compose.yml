@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:18-alpine
+    image: postgres:17-alpine
     container_name: system-monitor-db
     restart: always
     environment:
@@ -13,7 +13,9 @@ services:
       - "5432:5432"
 
   app:
-    build: .
+    build:
+        context: .
+        network: host
     container_name: system-monitor-app
     depends_on:
       - db
